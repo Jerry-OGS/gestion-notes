@@ -10,3 +10,8 @@ while True:
     notes.append(float(saisie))
 
 print("Vos notes :", notes)
+
+if notes:
+    print("Moyenne :", sum(notes) / len(notes))
+    print("Note la plus haute :", max(notes))
+    print("Note la plus basse :", min(notes))
