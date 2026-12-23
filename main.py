@@ -15,7 +15,15 @@ while True:
     saisie = input("Entrez une note (ou 'fin' pour terminer) : ")
     if saisie == "fin":
         break
-    notes.append(float(saisie))
+    try:
+        note = float(saisie.replace(",", "."))
+    except ValueError:
+        print("Erreur : entrez un nombre.")
+        continue
+    if 0 <= note <= 20:
+        notes.append(note)
+    else:
+        print("Erreur : la note doit être entre 0 et 20.")
 
 with open("notes.txt", "w") as fichier:
     for note in notes:
